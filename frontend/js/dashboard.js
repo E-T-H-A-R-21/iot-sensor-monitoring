@@ -4,7 +4,7 @@
 // Improved Version
 // ==========================================
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "/api";
 const REFRESH_INTERVAL = 5000;
 const MAX_READINGS = 20;
 

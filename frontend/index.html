@@ -1,368 +1,373 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
+<html lang="en">
 
-\<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-\<head>     \<meta charset="UTF-8">     \<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SenseMonitor | IoT Dashboard</title>
 
-```
-<title>SenseMonitor | IoT Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
 
-<link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-```
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+    <script src="js/dashboard.js" defer></script>
+</head>
 
-\</head>
+<body>
 
-\<body>
+    <div class="dashboard">
 
-```
-<div class="dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-tower-broadcast"></i>
+                </div>
 
-        <div class="logo">
-            <div class="logo-icon">
-                <i class="fa-solid fa-tower-broadcast"></i>
-            </div>
-
-            <div>
-                <h2>SenseMonitor</h2>
-                <span>IoT Monitoring System</span>
-            </div>
-        </div>
-
-        <div class="nav-title">MAIN MENU</div>
-
-        <nav>
-            <a href="#" class="nav-link active">
-                <i class="fa-solid fa-chart-pie"></i>
-                <span>Dashboard</span>
-            </a>
-
-            <a href="#sensor-section" class="nav-link">
-                <i class="fa-solid fa-microchip"></i>
-                <span>Sensors</span>
-            </a>
-
-            <a href="#analytics-section" class="nav-link">
-                <i class="fa-solid fa-chart-line"></i>
-                <span>Analytics</span>
-            </a>
-
-            <a href="#readings-section" class="nav-link">
-                <i class="fa-solid fa-table-list"></i>
-                <span>Readings</span>
-            </a>
-        </nav>
-
-        <div class="sidebar-bottom">
-            <div class="sidebar-status">
-                <span class="status-dot"></span>
                 <div>
-                    <strong>System Online</strong>
-                    <small>All services running</small>
+                    <h2>SenseMonitor</h2>
+                    <span>IoT Monitoring System</span>
                 </div>
             </div>
 
-            <div class="sidebar-footer">
-                SenseMonitor © 2026
-                <br>
-                Version 1.0.0
-            </div>
-        </div>
+            <div class="nav-title">MAIN MENU</div>
 
-    </aside>
+            <nav>
+                <a href="#" class="nav-link active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span>Dashboard</span>
+                </a>
 
+                <a href="#sensor-section" class="nav-link">
+                    <i class="fa-solid fa-microchip"></i>
+                    <span>Sensors</span>
+                </a>
 
-    <!-- Main Content -->
-    <main class="main-content">
+                <a href="#analytics-section" class="nav-link">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Analytics</span>
+                </a>
 
-        <!-- Header -->
-        <header class="topbar">
+                <a href="#readings-section" class="nav-link">
+                    <i class="fa-solid fa-table-list"></i>
+                    <span>Readings</span>
+                </a>
+            </nav>
 
-            <div>
-                <span class="welcome-text">WELCOME BACK</span>
-                <h1>Dashboard Overview</h1>
-                <p>Monitor your facility environment and sensor performance.</p>
-            </div>
+            <div class="sidebar-bottom">
 
-            <div class="header-right">
-
-                <div class="system-badge">
+                <div class="sidebar-status">
                     <span class="status-dot"></span>
-                    System Online
-                </div>
 
-                <div class="date-box">
-                    <i class="fa-regular fa-clock"></i>
-                    <span id="last-updated">Live Monitoring</span>
-                </div>
-
-            </div>
-
-        </header>
-
-
-        <!-- Sensor Statistics -->
-        <section class="summary-section" id="sensor-section">
-
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon blue">
-                        <i class="fa-solid fa-microchip"></i>
+                    <div>
+                        <strong>System Online</strong>
+                        <small>All services running</small>
                     </div>
-                    <span class="stat-label">TOTAL SENSORS</span>
                 </div>
 
-                <h2 id="total-sensors">--</h2>
-                <p>Registered sensors</p>
-            </div>
-
-
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon green">
-                        <i class="fa-solid fa-circle-check"></i>
-                    </div>
-                    <span class="stat-label">ACTIVE SENSORS</span>
+                <div class="sidebar-footer">
+                    SenseMonitor © 2026
+                    <br>
+                    Version 1.0.0
                 </div>
 
-                <h2 id="active-sensors">--</h2>
-                <p>Currently operating</p>
             </div>
 
-
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon orange">
-                        <i class="fa-solid fa-circle-exclamation"></i>
-                    </div>
-                    <span class="stat-label">INACTIVE SENSORS</span>
-                </div>
-
-                <h2 id="inactive-sensors">--</h2>
-                <p>Not currently operating</p>
-            </div>
+        </aside>
 
 
-            <div class="stat-card">
-                <div class="stat-top">
-                    <div class="stat-icon purple">
-                        <i class="fa-solid fa-screwdriver-wrench"></i>
-                    </div>
-                    <span class="stat-label">MAINTENANCE</span>
-                </div>
+        <!-- Main Content -->
+        <main class="main-content">
 
-                <h2 id="maintenance-sensors">--</h2>
-                <p>Under maintenance</p>
-            </div>
+            <!-- Header -->
+            <header class="topbar">
 
-        </section>
-
-
-        <!-- Environmental Monitoring -->
-        <section class="section">
-
-            <div class="section-heading">
                 <div>
-                    <span class="section-subtitle">LIVE SENSOR DATA</span>
-                    <h2>Environmental Monitoring</h2>
-                    <p>Latest environmental measurements received from sensors.</p>
+                    <span class="welcome-text">WELCOME BACK</span>
+                    <h1>Dashboard Overview</h1>
+                    <p>Monitor your facility environment and sensor performance.</p>
                 </div>
-            </div>
 
+                <div class="header-right">
 
-            <div class="reading-cards">
-
-                <div class="environment-card temperature-card">
-
-                    <div class="environment-header">
-                        <div class="environment-icon">
-                            <i class="fa-solid fa-temperature-half"></i>
-                        </div>
-
-                        <span>Temperature</span>
+                    <div class="system-badge">
+                        <span class="status-dot"></span>
+                        System Online
                     </div>
 
-                    <h2 id="temperature-value">-- °C</h2>
-
-                    <p>Latest temperature reading</p>
-
-                </div>
-
-
-                <div class="environment-card humidity-card">
-
-                    <div class="environment-header">
-                        <div class="environment-icon">
-                            <i class="fa-solid fa-droplet"></i>
-                        </div>
-
-                        <span>Humidity</span>
+                    <div class="date-box">
+                        <i class="fa-regular fa-clock"></i>
+                        <span id="last-updated">Live Monitoring</span>
                     </div>
 
-                    <h2 id="humidity-value">-- %</h2>
-
-                    <p>Latest humidity reading</p>
-
                 </div>
 
+            </header>
 
-                <div class="environment-card co2-card">
 
-                    <div class="environment-header">
-                        <div class="environment-icon">
-                            <i class="fa-solid fa-wind"></i>
+            <!-- Sensor Statistics -->
+            <section class="summary-section" id="sensor-section">
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon blue">
+                            <i class="fa-solid fa-microchip"></i>
                         </div>
-
-                        <span>CO₂ Level</span>
+                        <span class="stat-label">TOTAL SENSORS</span>
                     </div>
 
-                    <h2 id="co2-value">-- ppm</h2>
-
-                    <p>Latest carbon dioxide reading</p>
-
+                    <h2 id="total-sensors">--</h2>
+                    <p>Registered sensors</p>
                 </div>
 
-            </div>
 
-        </section>
-
-
-        <!-- Analytics -->
-        <section class="section" id="analytics-section">
-
-            <div class="section-heading">
-                <div>
-                    <span class="section-subtitle">DATA ANALYTICS</span>
-                    <h2>Environmental Analytics</h2>
-                    <p>Visualize recent sensor measurements and environmental trends.</p>
-                </div>
-
-                <div class="live-indicator">
-                    <span class="status-dot"></span>
-                    Live Updates
-                </div>
-            </div>
-
-
-            <div class="charts-section">
-
-                <div class="chart-card">
-                    <div class="chart-heading">
-                        <div>
-                            <h3>Temperature History</h3>
-                            <p>Temperature measurements over time</p>
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon green">
+                            <i class="fa-solid fa-circle-check"></i>
                         </div>
-
-                        <div class="chart-icon temp-chart-icon">
-                            <i class="fa-solid fa-temperature-half"></i>
-                        </div>
+                        <span class="stat-label">ACTIVE SENSORS</span>
                     </div>
 
-                    <div class="chart-container">
-                        <canvas id="temperatureChart"></canvas>
+                    <h2 id="active-sensors">--</h2>
+                    <p>Currently operating</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon orange">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                        </div>
+                        <span class="stat-label">INACTIVE SENSORS</span>
+                    </div>
+
+                    <h2 id="inactive-sensors">--</h2>
+                    <p>Not currently operating</p>
+                </div>
+
+
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <div class="stat-icon purple">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <span class="stat-label">MAINTENANCE</span>
+                    </div>
+
+                    <h2 id="maintenance-sensors">--</h2>
+                    <p>Under maintenance</p>
+                </div>
+
+            </section>
+
+
+            <!-- Environmental Monitoring -->
+            <section class="section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-subtitle">LIVE SENSOR DATA</span>
+                        <h2>Environmental Monitoring</h2>
+                        <p>Latest environmental measurements received from sensors.</p>
                     </div>
                 </div>
 
 
-                <div class="chart-card">
-                    <div class="chart-heading">
-                        <div>
-                            <h3>Humidity History</h3>
-                            <p>Humidity measurements over time</p>
+                <div class="reading-cards">
+
+                    <div class="environment-card temperature-card">
+
+                        <div class="environment-header">
+                            <div class="environment-icon">
+                                <i class="fa-solid fa-temperature-half"></i>
+                            </div>
+
+                            <span>Temperature</span>
                         </div>
 
-                        <div class="chart-icon humidity-chart-icon">
-                            <i class="fa-solid fa-droplet"></i>
-                        </div>
+                        <h2 id="temperature-value">-- °C</h2>
+                        <p>Latest temperature reading</p>
+
                     </div>
 
-                    <div class="chart-container">
-                        <canvas id="humidityChart"></canvas>
+
+                    <div class="environment-card humidity-card">
+
+                        <div class="environment-header">
+                            <div class="environment-icon">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+
+                            <span>Humidity</span>
+                        </div>
+
+                        <h2 id="humidity-value">-- %</h2>
+                        <p>Latest humidity reading</p>
+
+                    </div>
+
+
+                    <div class="environment-card co2-card">
+
+                        <div class="environment-header">
+                            <div class="environment-icon">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+
+                            <span>CO₂ Level</span>
+                        </div>
+
+                        <h2 id="co2-value">-- ppm</h2>
+                        <p>Latest carbon dioxide reading</p>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Analytics -->
+            <section class="section" id="analytics-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <span class="section-subtitle">DATA ANALYTICS</span>
+                        <h2>Environmental Analytics</h2>
+                        <p>Visualize recent sensor measurements and environmental trends.</p>
+                    </div>
+
+                    <div class="live-indicator">
+                        <span class="status-dot"></span>
+                        Live Updates
+                    </div>
+
+                </div>
+
+
+                <div class="charts-section">
+
+                    <!-- Temperature Chart -->
+                    <div class="chart-card">
+
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Temperature History</h3>
+                                <p>Temperature measurements over time</p>
+                            </div>
+
+                            <div class="chart-icon temp-chart-icon">
+                                <i class="fa-solid fa-temperature-half"></i>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="temperatureChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <!-- Humidity Chart -->
+                    <div class="chart-card">
+
+                        <div class="chart-heading">
+                            <div>
+                                <h3>Humidity History</h3>
+                                <p>Humidity measurements over time</p>
+                            </div>
+
+                            <div class="chart-icon humidity-chart-icon">
+                                <i class="fa-solid fa-droplet"></i>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="humidityChart"></canvas>
+                        </div>
+
+                    </div>
+
+
+                    <!-- CO2 Chart -->
+                    <div class="chart-card co2-chart-card">
+
+                        <div class="chart-heading">
+                            <div>
+                                <h3>CO₂ History</h3>
+                                <p>Carbon dioxide measurements over time</p>
+                            </div>
+
+                            <div class="chart-icon co2-chart-icon">
+                                <i class="fa-solid fa-wind"></i>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <canvas id="co2Chart"></canvas>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Readings -->
+            <section class="section" id="readings-section">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="section-subtitle">SENSOR ACTIVITY</span>
+                        <h2>Recent Sensor Readings</h2>
+                        <p>Latest measurements received from registered sensors.</p>
                     </div>
                 </div>
 
 
-                <div class="chart-card co2-chart-card">
-                    <div class="chart-heading">
-                        <div>
-                            <h3>CO₂ History</h3>
-                            <p>Carbon dioxide measurements over time</p>
-                        </div>
+                <div class="table-container">
 
-                        <div class="chart-icon co2-chart-icon">
-                            <i class="fa-solid fa-wind"></i>
-                        </div>
-                    </div>
+                    <table>
 
-                    <div class="chart-container">
-                        <canvas id="co2Chart"></canvas>
-                    </div>
+                        <thead>
+                            <tr>
+                                <th>Sensor ID</th>
+                                <th>Temperature</th>
+                                <th>Humidity</th>
+                                <th>CO₂ Level</th>
+                                <th>Recorded At</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="readings-table">
+                            <tr>
+                                <td colspan="5">Loading readings...</td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+
                 </div>
 
-            </div>
-
-        </section>
+            </section>
 
 
-        <!-- Recent Readings -->
-        <section class="section" id="readings-section">
+            <!-- Footer -->
+            <footer class="main-footer">
+                <p>SenseMonitor IoT Sensor Monitoring System © 2026</p>
+                <span>Powered by FastAPI & PostgreSQL</span>
+            </footer>
 
-            <div class="section-heading">
-                <div>
-                    <span class="section-subtitle">SENSOR ACTIVITY</span>
-                    <h2>Recent Sensor Readings</h2>
-                    <p>Latest measurements received from registered sensors.</p>
-                </div>
-            </div>
+        </main>
 
+    </div>
 
-            <div class="table-container">
-
-                <table>
-
-                    <thead>
-                        <tr>
-                            <th>Sensor ID</th>
-                            <th>Temperature</th>
-                            <th>Humidity</th>
-                            <th>CO₂ Level</th>
-                            <th>Recorded At</th>
-                        </tr>
-                    </thead>
-
-                    <tbody id="readings-table">
-                        <tr>
-                            <td colspan="5">Loading readings...</td>
-                        </tr>
-                    </tbody>
-
-                </table>
-
-            </div>
-
-        </section>
-
-
-        <!-- Footer -->
-        <footer class="main-footer">
-            <p>SenseMonitor IoT Sensor Monitoring System © 2026</p>
-            <span>Powered by FastAPI & PostgreSQL</span>
-        </footer>
-
-    </main>
-
-</div>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="js/dashboard.js" defer></script>
-
-<script src="js/dashboard.js"></script>
-```
-
-\</body>
-\</html>
+</body>
+</html>

@@ -3,7 +3,7 @@ import random
 import requests
 
 
-API_URL = "http://127.0.0.1:8000/readings/"
+API_URL = API_URL = "http://backend:8000/readings/"
 
 # Active sensors
 SENSOR_IDS = [1, 2, 4]
