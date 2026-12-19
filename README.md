@@ -91,7 +91,7 @@ IAM role, and Amazon S3 integration.
 
  <p align="center">
   <img
-    src="docs/images/cloud-architecture.jpg"
+    src="docs/images/cloud-architecture.webp.jpg"
     alt="IoT Sensor Monitoring Dashboard - AWS Cloud Architecture"
     width="100%"
   />
