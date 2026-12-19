@@ -4,7 +4,7 @@ A cloud-based IoT Sensor Monitoring Dashboard designed to collect, store, monito
 
 The system uses a containerized application deployed on **Amazon Web Services (AWS)**. It combines a Python sensor simulator, FastAPI backend, PostgreSQL database, and web dashboard to provide centralized environmental monitoring.
 
-**Project Status: Deployed on AWS – R1 to R8 Implementation Completed**
+**Project Status: Deployed on AWS – R1 to R8 Implementation and Validation Completed**
 
 ---
 
@@ -16,7 +16,7 @@ The system monitors environmental parameters, including:
 
 - Temperature
 - Humidity
-- CO₂ Concentration
+- CO₂ concentration
 
 A Python-based IoT simulator generates sensor readings and sends them to the FastAPI backend. The backend validates and stores the readings in PostgreSQL, while the web dashboard displays the collected data.
 
@@ -28,14 +28,15 @@ The application is deployed on an Amazon EC2 instance and uses AWS storage, iden
 
 - Collect environmental readings from multiple simulated IoT sensors.
 - Provide centralized monitoring of different rooms and facilities.
-- Store sensor readings in a structured PostgreSQL database.
+- Store sensor readings in a PostgreSQL database.
 - Visualize environmental data through a web dashboard.
 - Deploy a containerized application on AWS.
 - Implement persistent storage using Amazon EBS.
-- Configure secure cloud backups using Amazon S3.
-- Apply IAM least-privilege access control.
-- Automate cloud operations using AWS CLI.
-- Monitor application health, resource usage, and operational costs.
+- Configure cloud backups using Amazon S3.
+- Apply IAM-based access control.
+- Automate cloud auditing using AWS CLI.
+- Monitor application health and resource usage.
+- Estimate operational costs and plan resource cleanup.
 - Test application recovery and data restoration.
 
 ---
@@ -71,25 +72,24 @@ The primary users of the system are facility managers who need to:
 | AWS EBS | Persistent database storage |
 | AWS S3 | Cloud backups and object versioning |
 | AWS IAM | Identity and access management |
-| AWS CLI | Cloud operations and backup automation |
+| AWS CLI | Cloud resource auditing and operations |
 
 ---
 
 ## 5. System Architecture
 
-The application consists of four main Docker services:
+The application consists of four cooperating Docker Compose services:
 
 - **Nginx:** Serves the dashboard and forwards API requests.
-- **FastAPI Backend:** Processes requests and communicates with the database.
+- **FastAPI Backend:** Processes API requests and communicates with PostgreSQL.
 - **PostgreSQL:** Stores sensor information and readings.
 - **Sensor Simulator:** Generates and submits environmental readings.
+
 ### Cloud Architecture Diagram
 
-The following diagram illustrates the complete AWS cloud architecture,
-including the VPC, EC2 instance, Docker Compose services, EBS storage,
-IAM role, and Amazon S3 integration.
+The following diagram illustrates the AWS cloud architecture, including the VPC, EC2 instance, Docker Compose services, EBS storage, IAM role, and Amazon S3 integration.
 
- <p align="center">
+<p align="center">
   <img
     src="docs/images/cloud-architecture.webp.jpg"
     alt="IoT Sensor Monitoring Dashboard - AWS Cloud Architecture"
@@ -97,115 +97,136 @@ IAM role, and Amazon S3 integration.
   />
 </p>
 
-### Data Flow
+### Application Data Flow
 
 ```text
-       IoT Sensor Simulator
-                |
-                v
-         FastAPI Backend
-                |
-                v
-        PostgreSQL Database
-                |
-                v
-         FastAPI Backend
-                |
-                v
-              Nginx
-                |
-                v
-         Web Dashboard
-                |
-                v
-        Facility Manager
+Sensor Simulator
+       |
+       | POST sensor readings
+       v
+ FastAPI Backend
+       |
+       | Store and retrieve data
+       v
+ PostgreSQL Database
+
+ User Browser
+       |
+       v
+      Nginx
+       |
+       | Dashboard and API requests
+       v
+ FastAPI Backend
+       |
+       v
+ PostgreSQL Database
 ```
 
-The services communicate through Docker's internal network. Nginx acts as the web entry point, while the backend and database are not directly exposed to the public internet in the AWS deployment.
+The services communicate through Docker's internal network. Nginx is the public web entry point. The database and backend are not directly exposed through public host ports.
 
 ### AWS Infrastructure
 
-The application is hosted on an Ubuntu EC2 instance inside a custom VPC.
+The application is hosted on an Ubuntu EC2 instance inside a custom VPC in **AWS Region `us-east-1`**.
 
 The infrastructure includes:
 
-- Custom VPC with public and private subnets.
+- Custom VPC with CIDR `10.0.0.0/16`.
+- Public and private subnet configuration.
 - Internet Gateway and route tables.
-- Security groups controlling network access.
-- EC2 instance running Docker Compose.
-- Separate encrypted EBS volume for PostgreSQL data.
-- Amazon S3 bucket for database backups.
-- IAM role attached to EC2 for secure AWS access.
+- Security groups controlling inbound traffic.
+- EC2 instance running Docker Compose in the public subnet.
+- Separate 8 GiB gp3 EBS data volume mounted at `/mnt/iot-data`.
+- PostgreSQL data stored persistently under `/mnt/iot-data/postgres`.
+- Amazon S3 bucket for database backup storage.
+- Pre-provisioned `LabRole` IAM role attached to EC2.
+
+**Deployment note:** PostgreSQL runs as a Docker container on the EC2 instance. The private subnet is configured as part of the VPC architecture, but the database container is not deployed on a separate private-subnet instance.
 
 ---
 
 ## 6. AWS Project Requirements (R1–R8)
 
-The project implements the following cloud computing requirements:
-
 | Requirement | Description | Status |
 |---|---|---|
-| R1 – EC2 Deployment | Deploying the application on an Ubuntu EC2 instance. | Completed |
-| R2 – VPC & Networking | Custom VPC, subnets, route tables, Internet Gateway, and security groups. | Implemented |
-| R3 – IAM | EC2 IAM role with least-privilege permissions and access validation. | Completed |
-| R4 – EBS Storage | Persistent PostgreSQL storage, EBS snapshots, and restore validation. | Completed |
-| R5 – Amazon S3 | Private backup bucket, versioning, encryption, and presigned URL testing. | Completed |
-| R6 – Docker & Compose | Multi-container deployment, image optimization, health checks, and restart policies. | Implemented |
-| R7 – AWS CLI | AWS CLI operations and reusable PostgreSQL backup-to-S3 script. | Completed |
-| R8 – Monitoring & Cost | Resource monitoring, logs, recovery testing, and cost review. | Implemented |
+| R1 – EC2 Deployment | Deploying the application on an Ubuntu EC2 instance. | Completed and tested |
+| R2 – VPC & Networking | Custom VPC, subnets, route tables, Internet Gateway, and security groups. | Implemented and tested |
+| R3 – IAM | EC2 IAM role and allowed/denied permission validation. | Completed and tested |
+| R4 – EBS Storage | Persistent PostgreSQL storage, snapshots, and restore validation. | Completed and tested |
+| R5 – Amazon S3 | Private backup bucket, versioning, encryption, and presigned URL testing. | Completed and tested |
+| R6 – Docker & Compose | Multi-container deployment, image configuration, health checks, and restart policies. | Implemented and tested |
+| R7 – AWS CLI | AWS CLI operations and reusable audit script. | Completed and tested |
+| R8 – Monitoring & Cost | Resource monitoring, logs, recovery testing, cost review, and cleanup planning. | Implemented and tested |
 
 ### R1 – EC2 Deployment
+
 - Ubuntu 24.04 EC2 instance.
 - Dockerized application deployment.
-- Public web access through the configured web entry point.
+- Public dashboard access through Nginx.
+- Application and API health validation.
 
 ### R2 – VPC & Networking
+
 - Custom VPC with CIDR `10.0.0.0/16`.
 - Public and private subnet configuration.
 - Internet Gateway and route table configuration.
-- Security group rules controlling inbound traffic.
-- External connectivity tests for application and restricted ports.
+- Security groups controlling inbound traffic.
+- Port 80 verified as publicly reachable.
+- Database port 5432 and backend port 8000 verified as not publicly reachable.
 
 ### R3 – IAM
-- EC2 instance role: `IoTBackupS3Policy`.
-- Least-privilege S3 permissions.
-- Temporary role credentials instead of permanent access keys.
-- Positive and negative permission tests.
+
+- EC2 uses the pre-provisioned AWS Academy `LabRole`.
+- Temporary IAM role credentials are used instead of permanent access keys.
+- Allowed operation: `ec2:DescribeInstances`.
+- Restricted operation: `iam:CreateUser`, denied by the Learner Lab permissions.
 
 ### R4 – EBS Storage
-- Separate 5 GiB encrypted gp3 EBS data volume.
-- PostgreSQL data stored on the mounted EBS volume.
-- Persistence validation after container recreation.
-- EBS snapshot creation and restore testing.
+
+- Separate 8 GiB gp3 EBS data volume.
+- Volume mounted at `/mnt/iot-data`.
+- PostgreSQL data stored under `/mnt/iot-data/postgres`.
+- Persistence validated after container recreation and EC2 reboot.
+- EBS snapshot created and successfully tested through a separate restore volume.
 
 ### R5 – Amazon S3
+
 - Private S3 backup bucket.
 - Block Public Access enabled.
 - Versioning enabled.
-- Server-side encryption (SSE-S3).
-- Previous object version retrieval.
-- Presigned URL demonstration.
+- Server-side encryption using AES256.
+- Previous object version retrieved successfully.
+- Presigned URL access tested successfully.
 
 ### R6 – Docker & Compose
+
 - Four cooperating Docker services.
 - Docker Compose orchestration.
-- Non-root application users.
+- Internal service communication through the Compose network.
+- Only Nginx publishes the public web port.
 - `.dockerignore` configuration.
-- Health checks and restart policies.
-- Backend image size optimization.
+- Health checks for PostgreSQL and backend.
+- Restart policies for service recovery.
+- Backend failure and recovery validation.
 
 ### R7 – AWS CLI
+
 - AWS STS identity verification.
-- S3 upload and download operations.
-- Object metadata and version inspection.
-- Reusable PostgreSQL backup script.
+- EC2 instance inspection.
+- EBS volume and snapshot inspection.
+- S3 versioning and object metadata inspection.
+- Reusable audit script: `scripts/aws-audit.sh`.
 
 ### R8 – Monitoring & Cost
-- EC2 status and resource monitoring.
+
+- EC2 instance status and resource monitoring.
 - Docker health checks and container logs.
-- Failure and automatic recovery testing.
-- AWS cost and resource review.
-- Cleanup planning.
+- Linux memory and disk monitoring.
+- Backend failure and recovery testing.
+- EBS persistence and snapshot restoration.
+- S3 backup retrieval validation.
+- Monthly cost estimation.
+- Resource cleanup planning.
 
 ---
 
@@ -214,22 +235,31 @@ The project implements the following cloud computing requirements:
 Several improvements were applied to the Docker configuration:
 
 - Added `.dockerignore` files to reduce unnecessary build context.
-- Configured backend and simulator containers to run as non-root users.
-- Removed unnecessary optional Uvicorn dependencies.
-- Configured health checks for PostgreSQL, FastAPI, and Nginx.
-- Applied restart policies to support automatic recovery.
+- Used Python slim-based images where applicable.
+- Configured dependency installation and image build contexts.
+- Added health checks for PostgreSQL and FastAPI.
+- Configured backend startup to wait for database health.
+- Configured the simulator to wait for backend health.
+- Applied restart policies to support service recovery.
+- Kept internal database and backend ports unpublished on the EC2 host.
 
-### Measured Optimization
+### Observed Docker Resource Usage
 
-The backend Docker image size was reduced:
+Representative container memory usage recorded during testing:
 
-| Measurement | Image Size |
+| Container | Observed Memory Usage |
 |---|---:|
-| Before optimization | 297 MB |
-| After optimization | 267 MB |
-| Reduction | 30 MB (~10.1%) |
+| Backend | 65.98 MiB |
+| PostgreSQL | 32 MiB |
+| Simulator | 21.4 MiB |
+| Nginx | 4.016 MiB |
+| **Total** | **123.396 MiB** |
 
-A backend failure test was also performed to verify Docker's automatic restart behavior.
+The measurements represent an observed runtime snapshot and may vary with workload.
+
+Additional Docker configuration details and optimization decisions are documented in:
+
+`docs/docker-optimization.md`
 
 ---
 
@@ -238,37 +268,43 @@ A backend failure test was also performed to verify Docker's automatic restart b
 PostgreSQL data is stored on a separate EBS volume mounted at:
 
 ```text
-/mnt/iot-storage
+/mnt/iot-data
 ```
 
-The PostgreSQL container uses a bind mount to store its database files on this persistent volume.
+The PostgreSQL container uses a bind mount:
 
-The backup strategy includes:
+```text
+/mnt/iot-data/postgres:/var/lib/postgresql/data
+```
 
-1. Creating PostgreSQL database dumps.
-2. Storing backup files on EBS.
-3. Uploading backups to Amazon S3.
+The backup and recovery strategy includes:
+
+1. Creating PostgreSQL database backups.
+2. Storing persistent database files on EBS.
+3. Uploading backup objects to Amazon S3.
 4. Using S3 Versioning to preserve earlier object versions.
-5. Validating backup retrieval.
-6. Creating and testing EBS snapshot restoration.
+5. Validating backup retrieval using object versions and presigned URLs.
+6. Creating EBS snapshots.
+7. Testing snapshot restoration using a temporary volume.
 
 ---
 
 ## 9. AWS CLI Automation
 
-A reusable backup script is available at:
+A reusable AWS resource audit script is available at:
 
 ```text
-scripts/backup_to_s3.sh
+scripts/aws-audit.sh
 ```
 
-The script performs the following operations:
+The script performs operations including:
 
-- Verifies the active AWS identity.
-- Creates a PostgreSQL custom-format backup.
-- Checks that the backup file is not empty.
-- Uploads the backup to Amazon S3.
-- Verifies the uploaded object.
+- Verifying the active AWS identity.
+- Inspecting EC2 instance information.
+- Checking EBS volume information.
+- Checking snapshot status.
+- Inspecting S3 versioning.
+- Checking backup object metadata.
 
 The script uses the EC2 IAM role and does not require permanent AWS access keys.
 
@@ -279,18 +315,51 @@ The script uses the EC2 IAM role and does not require permanent AWS access keys.
 The system was validated through:
 
 - Docker Compose service status.
-- Application and database health endpoints.
+- Application and database health checks.
 - Container logs.
 - Docker resource usage.
 - Linux memory and disk monitoring.
 - EC2 instance status checks.
-- Backend failure and automatic recovery testing.
+- Backend failure and recovery testing.
 - EBS persistence and snapshot restoration.
 - S3 backup and version retrieval.
+- AWS CLI resource auditing.
+
+### Test Results
+
+| Test ID | Test Area | Result |
+|---|---|---|
+| T1 | Dashboard Reachability | PASS |
+| T2 | Container Cooperation | PASS |
+| T3 | EBS Data Persistence | PASS |
+| T4 | S3 Backup Protection | PASS |
+| T5 | EBS Snapshot Restore | PASS |
+| T6 | Network and IAM Security | PASS |
+| T7 | AWS CLI Automation | PASS |
+| T8 | Failure and Recovery | PASS |
+
+Detailed test procedures and results are available in:
+
+`docs/test-evidence.md`
 
 ---
 
-## 11. Project Structure
+## 11. Project Documentation
+
+Additional project documentation is available under `docs/`:
+
+| File | Description |
+|---|---|
+| `independent-research.md` | Architecture alternatives, decisions, and research |
+| `docker-optimization.md` | Docker configuration and optimization analysis |
+| `cost-analysis.md` | Estimated AWS monthly operating costs |
+| `cleanup-plan.md` | AWS resource review and cleanup procedure |
+| `test-evidence.md` | R1–R8 testing procedures and results |
+| `images/` | Project architecture diagram and supporting images |
+
+---
+
+## 12. Project Structure
 
 ```text
 iot-sensor-monitoring/
@@ -324,7 +393,15 @@ iot-sensor-monitoring/
 │   └── init.sql
 │
 ├── scripts/
-│   └── backup_to_s3.sh
+│   └── aws-audit.sh
+│
+├── docs/
+│   ├── images/
+│   ├── independent-research.md
+│   ├── docker-optimization.md
+│   ├── cost-analysis.md
+│   ├── cleanup-plan.md
+│   └── test-evidence.md
 │
 ├── .env.example
 ├── .gitignore
@@ -333,7 +410,7 @@ iot-sensor-monitoring/
 
 ---
 
-## 12. Running the Project Locally
+## 13. Running the Project Locally
 
 ### Prerequisites
 
@@ -350,7 +427,7 @@ cd iot-sensor-monitoring
 
 ### Configure Environment Variables
 
-Create a local `.env` file using `.env.example` as a reference, then configure the required database settings.
+Create a local `.env` file using `.env.example` as a reference, then configure the required environment variables.
 
 Do not commit `.env` or real credentials to GitHub.
 
@@ -382,7 +459,7 @@ Do not use `docker compose down -v` if you need to preserve Docker-managed volum
 
 ---
 
-## 13. Repository
+## 14. Repository
 
 **GitHub Repository:**
 
@@ -390,7 +467,7 @@ https://github.com/E-T-H-A-R-21/iot-sensor-monitoring
 
 ---
 
-## 14. Team Organization
+## 15. Team Organization
 
 | Team Member | Area / Responsibility |
 |---|---|
@@ -403,8 +480,8 @@ https://github.com/E-T-H-A-R-21/iot-sensor-monitoring
 
 ---
 
-## 15. Academic Context
+## 16. Academic Context
 
 This project was developed as part of a Cloud Computing course.
 
-It demonstrates practical implementation of cloud infrastructure, containerization, networking, persistent storage, IAM security, backup automation, monitoring, and operational recovery using Amazon Web Services.
+It demonstrates practical implementation of cloud infrastructure, containerization, networking, persistent storage, IAM security, backup validation, automation, monitoring, and operational recovery using Amazon Web Services.
