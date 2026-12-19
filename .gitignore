@@ -22,3 +22,17 @@ venv/
 # Operating System
 .DS_Store
 Thumbs.db
+# Local environment files
+.env.*
+!.env.example
+
+# Temporary deployment backups
+compose.yaml.backup
+compose.yaml.before-healthcheck
+
+# Generated backup exports
+restored-old-backup.csv
+sensor-readings-backup.csv
+
+# Temporary portability backup
+compose.yaml.before-portability

@@ -5,16 +5,13 @@ services:
     container_name: iot_postgres
     restart: unless-stopped
 
-    ports:
-      - "127.0.0.1:5432:5432"
-
     environment:
       POSTGRES_DB: ${POSTGRES_DB}
       POSTGRES_USER: ${POSTGRES_USER}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
 
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - ${POSTGRES_DATA_PATH:-postgres_data}:/var/lib/postgresql/data
       - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
 
     healthcheck:
@@ -31,15 +28,24 @@ services:
     container_name: iot_backend
     restart: unless-stopped
 
-    ports:
-      - "8000:8000"
-
     environment:
       DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
 
     depends_on:
       db:
         condition: service_healthy
+
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)"
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
   simulator:
     build:
       context: ./simulator
@@ -50,7 +56,7 @@ services:
 
     depends_on:
       backend:
-        condition: service_started
+        condition: service_healthy
   nginx:
     image: nginx:alpine
 
@@ -58,7 +64,7 @@ services:
     restart: unless-stopped
 
     ports:
-      - "8080:80"
+      - "80:80"
 
     volumes:
       - ./frontend:/usr/share/nginx/html:ro
@@ -66,5 +72,6 @@ services:
 
     depends_on:
       - backend
+
 volumes:
   postgres_data:
