@@ -1,16 +1,17 @@
+
 import time
 import random
 import requests
 
+API_URL = "http://backend:8000/readings/"
 
-API_URL = API_URL = "http://backend:8000/readings/"
+# All registered sensors
+SENSOR_IDS = [1, 2, 3, 4]
 
-# Active sensors
-SENSOR_IDS = [1, 2, 4]
+READING_INTERVAL = 5
 
 
 def generate_reading(sensor_id):
-
     return {
         "sensor_id": sensor_id,
         "temperature": round(random.uniform(20, 35), 2),
@@ -20,7 +21,6 @@ def generate_reading(sensor_id):
 
 
 def send_reading(reading):
-
     try:
         response = requests.post(
             API_URL,
@@ -29,9 +29,10 @@ def send_reading(reading):
         )
 
         if response.status_code == 201:
-            print("Reading sent successfully!")
-            print(response.json())
-
+            print(
+                f"Sensor {reading['sensor_id']}: "
+                "Reading sent successfully!"
+            )
         else:
             print("Failed to send reading:", response.text)
 
@@ -40,21 +41,21 @@ def send_reading(reading):
 
 
 def main():
-
     print("IoT Sensor Simulator Started...")
+    print("Monitoring all registered sensors...")
 
     while True:
 
-        sensor_id = random.choice(SENSOR_IDS)
+        for sensor_id in SENSOR_IDS:
 
-        reading = generate_reading(sensor_id)
+            reading = generate_reading(sensor_id)
 
-        print("\nGenerated Reading:")
-        print(reading)
+            print("\nGenerated Reading:")
+            print(reading)
 
-        send_reading(reading)
+            send_reading(reading)
 
-        time.sleep(5)
+            time.sleep(READING_INTERVAL)
 
 
 if __name__ == "__main__":

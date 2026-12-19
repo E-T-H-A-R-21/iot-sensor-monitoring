@@ -1,3 +1,4 @@
+
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
@@ -37,6 +38,11 @@ def create_reading(
             detail="Sensor not found"
         )
 
+    # Automatically recover inactive sensors
+    # Do not change sensors under maintenance
+    if sensor.status != "maintenance":
+        sensor.status = "active"
+
     # Create reading object
     new_reading = models.Reading(
         sensor_id=reading.sensor_id,
@@ -47,7 +53,10 @@ def create_reading(
 
     try:
         db.add(new_reading)
+
+        # Save reading and sensor status together
         db.commit()
+
         db.refresh(new_reading)
 
         return new_reading

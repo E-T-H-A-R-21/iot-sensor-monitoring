@@ -11,7 +11,10 @@ from fastapi.middleware.cors import CORSMiddleware
 app = FastAPI(
     title="IoT Sensor Monitoring API",
     description="API for monitoring temperature, humidity, and CO2 readings.",
-    version="1.0.0"
+    version="1.0.0",
+    swagger_ui_parameters={
+        "syntaxHighlight": False
+    }
 )
 app.include_router(sensors.router)
 app.include_router(readings.router)
