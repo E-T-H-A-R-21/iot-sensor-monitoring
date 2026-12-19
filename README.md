@@ -396,7 +396,6 @@ https://github.com/E-T-H-A-R-21/iot-sensor-monitoring
 |---|---|
 | Ethar Ahmed Mohamed | Solution Architect / Researcher |
 | Juwaireyah Mohamed | AWS Compute & Networking |
-| Abdelrahman Khalil | AWS Compute & Networking |
 | Sarah Ahmed Mohamed | Identity & Storage |
 | Fares Ayman Soliman | Docker & Deployment |
 | Rawan Osama Fares | Automation & Cost |
