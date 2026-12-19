@@ -83,6 +83,19 @@ The application consists of four main Docker services:
 - **FastAPI Backend:** Processes requests and communicates with the database.
 - **PostgreSQL:** Stores sensor information and readings.
 - **Sensor Simulator:** Generates and submits environmental readings.
+### Cloud Architecture Diagram
+
+The following diagram illustrates the complete AWS cloud architecture,
+including the VPC, EC2 instance, Docker Compose services, EBS storage,
+IAM role, and Amazon S3 integration.
+
+ <p align="center">
+  <img
+    src="docs/images/cloud-architecture.jpg"
+    alt="IoT Sensor Monitoring Dashboard - AWS Cloud Architecture"
+    width="100%"
+  />
+</p>
 
 ### Data Flow
 
